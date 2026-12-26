@@ -8,10 +8,9 @@ import darwin.NSWindow
 import ffi.LibraryLoader
 import ffi.globalMemory
 import io.github.natanfudge.fn.core.Fun
-import io.github.natanfudge.fn.core.FunLogLevel
+import io.github.natanfudge.fn.core.KLogLevel
 import io.github.natanfudge.fn.core.InvalidationKey
 import io.github.natanfudge.fn.core.SimpleLogger
-import io.github.natanfudge.fn.core.log
 import io.github.natanfudge.fn.util.closeAll
 import io.github.natanfudge.fn.window.GlfwWindow
 import io.github.natanfudge.fn.window.GlfwWindowHolder
@@ -97,12 +96,12 @@ data class WebGPUSurfaceHolder(val windowHolder: GlfwWindowHolder) : Fun("WebGPU
         val callback = WGPULogCallback.allocate(globalMemory) { level, cMessage, _ ->
             val message = cMessage?.data?.toKString(cMessage.length) ?: "empty message"
             val funLevel = when (level) {
-                WGPULogLevel_Off -> FunLogLevel.Verbose
-                WGPULogLevel_Error -> FunLogLevel.Error
-                WGPULogLevel_Warn -> FunLogLevel.Warn
-                WGPULogLevel_Info -> FunLogLevel.Info
-                WGPULogLevel_Debug -> FunLogLevel.Debug
-                WGPULogLevel_Trace -> FunLogLevel.Verbose
+                WGPULogLevel_Off -> KLogLevel.Verbose
+                WGPULogLevel_Error -> KLogLevel.Error
+                WGPULogLevel_Warn -> KLogLevel.Warn
+                WGPULogLevel_Info -> KLogLevel.Info
+                WGPULogLevel_Debug -> KLogLevel.Debug
+                WGPULogLevel_Trace -> KLogLevel.Verbose
                 else -> error("Unexpected log level: $level")
             }
             SimpleLogger.log(funLevel, "WGPU") { message }

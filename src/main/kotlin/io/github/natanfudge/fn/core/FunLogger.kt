@@ -4,7 +4,7 @@ import androidx.compose.runtime.mutableStateSetOf
 import io.github.natanfudge.fn.compose.funedit.StringSetEditor
 
 interface ILogger {
-    fun log(level: FunLogLevel, tag: String = "General", exception: Throwable? = null, message: () -> String)
+    fun log(level: KLogLevel, tag: String = "General", exception: Throwable? = null, message: () -> String)
     fun verbose(tag: String = "General", message: () -> String)
     fun debug(tag: String = "General", message: () -> String)
     fun performance(tag: String = "General", message: () -> String)
@@ -14,47 +14,47 @@ interface ILogger {
 }
 
 object SimpleLogger : ILogger {
-    override fun log(level: FunLogLevel, tag: String, exception: Throwable?, message: () -> String) {
+    override fun log(level: KLogLevel, tag: String, exception: Throwable?, message: () -> String) {
         println("$level: [$tag]: ${message()}")
         exception?.printStackTrace()
     }
 
     override fun verbose(tag: String, message: () -> String) {
-        log(FunLogLevel.Verbose, tag, null, message)
+        log(KLogLevel.Verbose, tag, null, message)
     }
 
     override fun debug(tag: String, message: () -> String) {
-        log(FunLogLevel.Verbose, tag, null, message)
+        log(KLogLevel.Debug, tag, null, message)
     }
 
     override fun performance(tag: String, message: () -> String) {
-        log(FunLogLevel.Info, "performance-$tag", null, message)
+        log(KLogLevel.Info, "performance-$tag", null, message)
     }
 
     override fun info(tag: String, message: () -> String) {
-        log(FunLogLevel.Info, tag, null, message)
+        log(KLogLevel.Info, tag, null, message)
     }
 
     override fun warn(tag: String, exception: Throwable?, message: () -> String) {
-        log(FunLogLevel.Warn, tag, exception, message)
+        log(KLogLevel.Warn, tag, exception, message)
     }
 
     override fun error(tag: String, exception: Throwable?, message: () -> String) {
-        log(FunLogLevel.Error, tag, exception, message)
+        log(KLogLevel.Error, tag, exception, message)
     }
 
 }
 
 
 class FunLogger : Fun("FunLogger"), ILogger {
-    var level by funValue(FunLogLevel.Debug)
+    var level by funValue(KLogLevel.Debug)
     private val allTags = mutableStateSetOf<String>()
     val hiddenTags by funSet<String>(
         StringSetEditor(allTags)
     )
     var performance by funValue(true)
 
-    override fun log(level: FunLogLevel, tag: String, exception: Throwable?, message: () -> String) {
+    override fun log(level: KLogLevel, tag: String, exception: Throwable?, message: () -> String) {
         if (level >= this.level && tag !in hiddenTags) {
             logImpl(tag, message)
             exception?.printStackTrace()
@@ -62,11 +62,11 @@ class FunLogger : Fun("FunLogger"), ILogger {
     }
 
     override fun verbose(tag: String, message: () -> String) {
-        log(FunLogLevel.Verbose, tag, null, message)
+        log(KLogLevel.Verbose, tag, null, message)
     }
 
     override fun debug(tag: String, message: () -> String) {
-        log(FunLogLevel.Debug, tag, null, message)
+        log(KLogLevel.Debug, tag, null, message)
     }
 
     override fun performance(tag: String, message: () -> String) {
@@ -77,15 +77,15 @@ class FunLogger : Fun("FunLogger"), ILogger {
 
 
     override fun info(tag: String, message: () -> String) {
-        log(FunLogLevel.Info, tag, null, message)
+        log(KLogLevel.Info, tag, null, message)
     }
 
     override fun warn(tag: String, exception: Throwable?, message: () -> String) {
-        log(FunLogLevel.Warn, tag, exception, message)
+        log(KLogLevel.Warn, tag, exception, message)
     }
 
     override fun error(tag: String, exception: Throwable?, message: () -> String) {
-        if (FunLogLevel.Error >= this.level && tag !in hiddenTags) {
+        if (KLogLevel.Error >= this.level && tag !in hiddenTags) {
             allTags.add(tag)
             System.err.println("[$tag]: ${message()}")
             exception?.printStackTrace()
@@ -99,7 +99,7 @@ class FunLogger : Fun("FunLogger"), ILogger {
 }
 
 
-enum class FunLogLevel {
+enum class KLogLevel {
     /**
      * Very detailed logs, useful for tracing execution flow
      */
@@ -130,7 +130,7 @@ enum class FunLogLevel {
 fun getLogger() = FunContextRegistry.maybeGetContext()?.logger ?: SimpleLogger // Fallback to simple logger if there is no FunContext
 
 
-fun FunContext.log(level: FunLogLevel, tag: String, exception: Throwable? = null, message: () -> String) {
+fun FunContext.log(level: KLogLevel, tag: String, exception: Throwable? = null, message: () -> String) {
     logger.log(level, tag, exception, message)
 }
 
@@ -158,7 +158,7 @@ fun FunContext.logError(tag: String, exception: Throwable?, message: () -> Strin
     logger.error(tag, exception, message)
 }
 
-fun log(level: FunLogLevel, tag: String, exception: Throwable?, message: () -> String) {
+fun log(level: KLogLevel, tag: String, exception: Throwable?, message: () -> String) {
     getLogger().log(level, tag, exception, message)
 }
 

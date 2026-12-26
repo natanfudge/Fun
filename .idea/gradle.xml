@@ -16,10 +16,12 @@
           </compositeBuild>
         </compositeConfiguration>
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="gradleJvm" value="temurin-22 (2)" />
+        <option name="gradleHome" value="C:\gradle-9.2.0" />
+        <option name="gradleJvm" value="temurin-22" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/dag-freeform-utils" />
             <option value="$PROJECT_DIR$/../wgpu4k-matrix" />
           </set>
         </option>

@@ -5,11 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerInputChange
-import androidx.compose.ui.input.pointer.onPointerEvent
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import kotlin.properties.ReadWriteProperty
@@ -27,13 +26,19 @@ data class Holder<T>(var value: T) : ReadWriteProperty<Any?, T> {
 
 fun Modifier.clickableWithNoIndication(callback: () -> Unit) = clickable(indication = null, interactionSource = null, onClick = callback)
 
-@OptIn(ExperimentalComposeUiApi::class)
 fun Modifier.onPointerChangeEvent(
     type: PointerEventType,
     onEvent: (PointerInputChange) -> Unit,
-): Modifier = onPointerEvent(type) {
-    it.changes.forEach { change ->
-        onEvent(change)
+): Modifier = pointerInput(type, onEvent) {
+    awaitPointerEventScope {
+        while (true) {
+            val event = awaitPointerEvent()
+            if (event.type == type) {
+                event.changes.forEach { change ->
+                    onEvent(change)
+                }
+            }
+        }
     }
 }
 

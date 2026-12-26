@@ -10,10 +10,8 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import io.github.natanfudge.fn.core.Fun
 import io.github.natanfudge.fn.core.InputEvent
 import io.github.natanfudge.fn.util.filter
-import io.github.natanfudge.fn.util.filterIsInstance
 import io.github.natanfudge.fn.util.map
 import korlibs.time.seconds
-
 
 class InputManager : Fun("InputManager") {
     val heldKeys = mutableSetOf<FunKey>()

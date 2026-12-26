@@ -11,6 +11,7 @@ plugins {
     id("de.fayard.refreshVersions") version "0.60.5"
 }
 rootProject.name = "Fun"
+include(":dag-freeform-utils")
 
 val linkMatrix = true
 val matrixDir = file("../wgpu4k-matrix")
